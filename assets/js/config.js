@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
   monogram: "L",
 
   // Planner / founder name used on the About page.
-  plannerName: "[Planner Name]",
+  plannerName: "Shilpa Jain",
 
   // Contact details.
   email: "[email@yourdomain.com]",
