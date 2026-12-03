@@ -142,6 +142,17 @@
     });
   });
 
+  /* ---------- Autoplaying card videos ---------- */
+  // Videos play muted on their own. Some browsers block autoplay until play()
+  // is called, and visitors who ask for reduced motion see the still image.
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $all("video.card-video").forEach(function (video) {
+    video.muted = true;
+    if (reduceMotion) { video.removeAttribute("autoplay"); video.pause(); return; }
+    var attempt = video.play();
+    if (attempt && attempt.catch) attempt.catch(function () {});
+  });
+
   /* ---------- Portfolio pop-up gallery ---------- */
   // Cards with data-gallery="a.jpg, b.jpg" open their photos in a pop-up.
   var lightbox = document.getElementById("lightbox");
@@ -149,9 +160,21 @@
     var lbImg = lightbox.querySelector(".lightbox__img");
     var lbTitle = lightbox.querySelector(".lightbox__title");
     var lbCount = lightbox.querySelector(".lightbox__count");
-    var photos = [], current = 0, opener = null;
+    var lbVideo = lightbox.querySelector(".lightbox__video");
+    var navButtons = $all(".lightbox__nav", lightbox);
+    var photos = [], current = 0, opener = null, cardVideo = null;
+
+    // The pop-up shows either a photo gallery or a single video.
+    var setMode = function (mode) {
+      var isVideo = mode === "video";
+      lbImg.hidden = isVideo;
+      if (lbVideo) lbVideo.hidden = !isVideo;
+      navButtons.forEach(function (b) { b.hidden = isVideo; });
+      lbCount.hidden = isVideo;
+    };
 
     var showPhoto = function (i) {
+      if (!photos.length) return;
       current = (i + photos.length) % photos.length;
       lbImg.src = photos[current];
       lbImg.alt = lbTitle.textContent + ", photo " + (current + 1) + " of " + photos.length;
@@ -168,8 +191,29 @@
         if (!photos.length) return;
         lbTitle.textContent = (card.querySelector(".wedding-card__name") || {}).textContent || "";
         opener = btn;
+        setMode("photos");
         showPhoto(0);
         lightbox.showModal();
+      });
+    });
+
+    // Cards with data-video="clip.mp4" play the clip with sound in the pop-up.
+    $all(".wedding-card[data-video]").forEach(function (card) {
+      var btn = card.querySelector(".wedding-card__open");
+      if (!btn || !lbVideo) return;
+      btn.addEventListener("click", function () {
+        photos = [];
+        lbTitle.textContent = (card.querySelector(".wedding-card__name") || {}).textContent || "";
+        opener = btn;
+        cardVideo = card.querySelector("video.card-video");
+        if (cardVideo) cardVideo.pause();
+        setMode("video");
+        lbVideo.src = card.getAttribute("data-video");
+        lbVideo.setAttribute("aria-label", "Video: " + lbTitle.textContent);
+        lightbox.showModal();
+        lbVideo.muted = false;
+        var attempt = lbVideo.play();
+        if (attempt && attempt.catch) attempt.catch(function () {});
       });
     });
 
@@ -189,11 +233,14 @@
     lightbox.addEventListener("touchend", function (e) {
       if (touchX === null) return;
       var dx = e.changedTouches[0].clientX - touchX;
-      if (Math.abs(dx) > 50) showPhoto(current + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 50 && photos.length) showPhoto(current + (dx < 0 ? 1 : -1));
       touchX = null;
     });
     lightbox.addEventListener("close", function () {
       lbImg.removeAttribute("src");
+      if (lbVideo) { lbVideo.pause(); lbVideo.removeAttribute("src"); lbVideo.load(); }
+      if (cardVideo && !reduceMotion) { var p = cardVideo.play(); if (p && p.catch) p.catch(function () {}); }
+      cardVideo = null;
       if (opener) opener.focus();
     });
   }

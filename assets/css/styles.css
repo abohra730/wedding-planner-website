@@ -430,6 +430,9 @@ a.row:hover .row__arrow { transform: translateX(6px); }
   .stats { gap: 28px 40px; }
 }
 
+/* ---------- Autoplaying card video ---------- */
+.card-video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--sand); }
+
 /* ---------- Portfolio pop-up gallery ---------- */
 .wedding-card__open {
   display: block; width: 100%; padding: 0; border: 0; background: none;
@@ -469,6 +472,11 @@ body:has(.lightbox[open]) { overflow: hidden; }
   display: block; max-width: min(100%, 1200px); max-height: calc(100vh - 190px);
   object-fit: contain;
 }
+.lightbox__video {
+  display: block; max-width: min(100%, 1200px); max-height: calc(100vh - 190px);
+  background: #000;
+}
+.lightbox__video[hidden], .lightbox__img[hidden], .lightbox__nav[hidden] { display: none; }
 .lightbox__close, .lightbox__nav {
   position: absolute; border: 1px solid rgba(251, 249, 244, 0.35); background: transparent;
   color: var(--paper); cursor: pointer; font: inherit;

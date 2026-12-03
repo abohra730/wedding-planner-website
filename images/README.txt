@@ -19,7 +19,9 @@ SERVICES (services.html)
 PORTFOLIO (portfolio.html)
   portfolio-2.jpg   Baby Shower
   portfolio-3.jpg   25th Wedding Anniversary Party   (also on Home)
-  portfolio-4.jpg   Anusha & Sid's Engagement Party  (also on Home, large)
+  portfolio-4.jpg   Anusha & Sid's Engagement Party photo for the Home page
+  engagement-party/ video.mp4 plays on the Portfolio card and opens with sound
+                    when clicked; poster.jpg shows while it loads
   portfolio-5.jpg   50th Birthday Party              (also on Home)
   anya-graduation/  Anya's Graduation Party: cover.jpg is the card photo,
                     1.jpg-4.jpg open in the pop-up gallery when it's clicked
