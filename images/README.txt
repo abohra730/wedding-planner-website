@@ -30,6 +30,12 @@ PORTFOLIO (portfolio.html)
   (Event names and filter tags are edited in portfolio.html. To give another
   event a gallery, copy the data-gallery setup from Anya's card.)
 
-LOGO
-  Put your logo here (e.g. logo.svg or logo.png) and set
-  logoSrc: "images/logo.svg" in assets/js/config.js.
+LOGO (images/brand/)
+  logo-floral-web.webp        Header logo (trimmed floral logo, transparent)
+  logo-floral-transparent.webp, logo-arch-transparent.webp,
+  monogram-transparent.webp   Full-size originals with transparent backgrounds
+  logo-floral-cream.webp, logo-arch-cream.webp,
+  monogram-cream.webp         Full-size originals on the cream background
+  icon-192.png, icon-512.png  Monogram app icons (cream background)
+  The browser-tab icons (favicon.ico, favicon-32.png, apple-touch-icon.png)
+  live in the site's top folder and use the cream monogram.

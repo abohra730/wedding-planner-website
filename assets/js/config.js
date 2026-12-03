@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   companyName: "The Event Edit",
 
   // Logo image (for example "images/logo.svg"). Leave "" to show the monogram circle.
-  logoSrc: "",
+  logoSrc: "images/brand/logo-floral-web.webp",
   // Letter(s) shown in the monogram circle when there is no logo image.
   monogram: "E",
 

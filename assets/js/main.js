@@ -53,7 +53,7 @@
   });
 
   if (isSet(cfg.logoSrc)) {
-    $all(".brand__mark").forEach(function (mark) {
+    $all(".brand__mark:not(.has-logo)").forEach(function (mark) {
       var img = new Image();
       img.alt = (cfg.companyName || "") + " logo";
       img.src = cfg.logoSrc;
