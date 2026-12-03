@@ -345,6 +345,9 @@ a.row:hover .row__arrow { transform: translateX(6px); }
 .package--featured ul { border-top-color: #5E715E; color: var(--sage-soft); }
 .custom-quote { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; padding-top: 56px; }
 .custom-quote p { color: var(--body); margin-top: 8px; }
+.custom-quote--addon { margin-top: 56px; border-top: 1px solid var(--line); }
+.custom-quote--addon > div { max-width: 620px; }
+.custom-quote--addon .eyebrow { margin-bottom: 10px; }
 .included { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
 .included div { border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-direction: column; gap: 10px; }
 .included p { color: var(--body); font-size: 16px; }
