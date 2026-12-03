@@ -32,6 +32,8 @@ PORTFOLIO (portfolio.html)
 
 LOGO (images/brand/)
   logo-floral-web.webp        Header logo (trimmed floral logo, transparent)
+  logo-floral-light-web.webp  Footer logo (cream line-art version for dark backgrounds)
+  logo-floral-light-transparent.webp  Full-size cream line-art version
   logo-floral-transparent.webp, logo-arch-transparent.webp,
   monogram-transparent.webp   Full-size originals with transparent backgrounds
   logo-floral-cream.webp, logo-arch-cream.webp,
