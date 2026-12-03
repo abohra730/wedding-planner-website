@@ -4,19 +4,19 @@
    ========================================================================== */
 window.SITE_CONFIG = {
   // Business name, shown in the header, footer and browser tab.
-  companyName: "[Company Name]",
+  companyName: "The Event Edit",
 
   // Logo image (for example "images/logo.svg"). Leave "" to show the monogram circle.
   logoSrc: "",
   // Letter(s) shown in the monogram circle when there is no logo image.
-  monogram: "L",
+  monogram: "E",
 
   // Planner / founder name used on the About page.
   plannerName: "Shilpa Jain",
 
   // Contact details.
-  email: "[email@yourdomain.com]",
-  phone: "[(555) 123-4567]",
+  email: "theeventeditplanning@gmail.com",
+  phone: "+1 (971) 256-2680",
   city: "Portland, Oregon",
 
   // Calendly scheduling link, e.g. "https://calendly.com/your-name/30min".
