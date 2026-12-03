@@ -20,11 +20,11 @@ window.SITE_CONFIG = {
   city: "Portland, Oregon",
 
   // Calendly scheduling link, e.g. "https://calendly.com/your-name/30min".
-  calendlyUrl: "[https://calendly.com/your-link]",
+  calendlyUrl: "https://calendly.com/theeventeditplanning",
 
   // Social links ("" hides the link).
-  instagramUrl: "https://instagram.com/",
-  pinterestUrl: "https://pinterest.com/",
+  instagramUrl: "",
+  pinterestUrl: "",
 
   // Optional form service endpoint (e.g. a Formspree URL like
   // "https://formspree.io/f/abcdwxyz"). Leave "" and the contact form will
