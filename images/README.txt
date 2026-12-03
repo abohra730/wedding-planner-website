@@ -12,15 +12,12 @@ HOME (index.html)
   wedding-3.jpg         Featured wedding                              wide landscape
 
 ABOUT (about.html)
-  founder.jpg           Founder portrait (shown inside an arch)       portrait
-  about-1.jpg           Planning / detail photo                       portrait
-  about-2.jpg           Team photo                                    portrait
+  founder.jpg           Founder portrait (shown inside an arch)       portrait  (added)
 
 SERVICES (services.html)
   service-full.jpg          Full Planning & Design
   service-partial.jpg       Partial Planning
   service-coordination.jpg  Wedding Day Coordination
-  service-destination.jpg   Destination & Multi-Day
 
 PORTFOLIO (portfolio.html)
   portfolio-1.jpg ... portfolio-9.jpg   One cover photo per wedding
