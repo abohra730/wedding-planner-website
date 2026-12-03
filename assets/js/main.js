@@ -67,7 +67,9 @@
 
   /* ---------- Photos: show a real image once it exists ---------- */
   $all(".photo[data-src]").forEach(function (el) {
-    var src = el.getAttribute("data-src");
+    // Use an absolute URL: a relative url() in a CSS variable resolves against
+    // the stylesheet's folder, not the page.
+    var src = new URL(el.getAttribute("data-src"), document.baseURI).href;
     var probe = new Image();
     probe.onload = function () {
       el.style.setProperty("--img", 'url("' + src + '")');

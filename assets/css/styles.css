@@ -284,6 +284,7 @@ a.row:hover .row__arrow { transform: translateX(6px); }
 /* ---------- About ---------- */
 .about-hero { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 96px); align-items: center; }
 .about-hero .photo { aspect-ratio: 52 / 66; }
+.about-hero .photo.has-image { background-position: center 20%; }
 .about-hero__copy { display: flex; flex-direction: column; gap: 32px; }
 .signature { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.6vw, 36px); color: var(--moss); }
 .values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px); }
