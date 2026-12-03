@@ -57,10 +57,6 @@
 
 <section class="container" style="padding-bottom:var(--section)">
   <div class="gallery">
-      <article class="wedding-card reveal" data-tags="graduations">
-        <div class="wedding-card__frame"><div class="photo tone-fern tall" data-src="images/portfolio-1.jpg" data-label="Event photo" role="img" aria-label="Anya’s Graduation Party photo"></div></div>
-        <div class="wedding-card__meta"><h2 class="wedding-card__name" style="font-weight:400">Anya’s Graduation Party</h2><span class="wedding-card__tag">Graduation Party</span></div>
-      </article>
       <article class="wedding-card reveal" data-tags="showers">
         <div class="wedding-card__frame"><div class="photo tone-sand square" data-src="images/portfolio-2.jpg" data-label="Event photo" role="img" aria-label="Baby Shower photo"></div></div>
         <div class="wedding-card__meta"><h2 class="wedding-card__name" style="font-weight:400">Baby Shower</h2><span class="wedding-card__tag">Baby Shower</span></div>
@@ -70,16 +66,18 @@
         <div class="wedding-card__meta"><h2 class="wedding-card__name" style="font-weight:400">25th Wedding Anniversary Party</h2><span class="wedding-card__tag">Anniversary Celebration</span></div>
       </article>
       <article class="wedding-card reveal" data-tags="engagements">
-        <div class="wedding-card__frame"><div class="photo tone-taupe wide" data-src="images/portfolio-4.jpg" data-label="Event photo" role="img" aria-label="Anusha &amp; Sid’s Engagement Party photo"></div></div>
+        <div class="wedding-card__frame"><div class="photo tone-taupe tall" data-src="images/portfolio-4.jpg" data-label="Event photo" role="img" aria-label="Anusha &amp; Sid’s Engagement Party photo"></div></div>
         <div class="wedding-card__meta"><h2 class="wedding-card__name" style="font-weight:400">Anusha &amp; Sid’s Engagement Party</h2><span class="wedding-card__tag">Engagement Party</span></div>
       </article>
       <article class="wedding-card reveal" data-tags="milestones">
         <div class="wedding-card__frame"><div class="photo tone-moss portrait" data-src="images/portfolio-5.jpg" data-label="Event photo" role="img" aria-label="50th Birthday Party photo"></div></div>
         <div class="wedding-card__meta"><h2 class="wedding-card__name" style="font-weight:400">50th Birthday Party</h2><span class="wedding-card__tag">Milestone Birthday</span></div>
       </article>
-      <article class="wedding-card reveal" data-tags="graduations">
-        <div class="wedding-card__frame"><div class="photo tone-sand square" data-src="images/portfolio-6.jpg" data-label="Event photo" role="img" aria-label="Anusha’s Graduation Party photo"></div></div>
-        <div class="wedding-card__meta"><h2 class="wedding-card__name" style="font-weight:400">Anusha’s Graduation Party</h2><span class="wedding-card__tag">Graduation Party</span></div>
+      <article class="wedding-card reveal" data-tags="graduations" data-gallery="images/anya-graduation/1.jpg, images/anya-graduation/2.jpg, images/anya-graduation/3.jpg, images/anya-graduation/4.jpg">
+        <button class="wedding-card__open" type="button" aria-label="View photos from Anya’s Graduation Party">
+          <span class="wedding-card__frame"><span class="photo tone-fern wide" data-src="images/anya-graduation/cover.jpg" data-label="Event photo" role="img" aria-label="Appetizer table at Anya’s Graduation Party"></span><span class="wedding-card__count">View 4 photos</span></span>
+        </button>
+        <div class="wedding-card__meta"><h2 class="wedding-card__name" style="font-weight:400">Anya’s Graduation Party</h2><span class="wedding-card__tag">Graduation Party</span></div>
       </article>
   </div>
 </section>
@@ -95,6 +93,16 @@
     </div>
   </div>
 </section>
+
+<dialog class="lightbox" id="lightbox" aria-label="Event photos">
+  <div class="lightbox__inner">
+    <div class="lightbox__bar"><p class="lightbox__title"></p><p class="lightbox__count nums" aria-live="polite"></p></div>
+    <img class="lightbox__img" alt="">
+    <button class="lightbox__close" type="button" aria-label="Close gallery">Close ✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">←</button>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">→</button>
+  </div>
+</dialog>
 </main>
 
 <footer class="site-footer">

@@ -142,6 +142,62 @@
     });
   });
 
+  /* ---------- Portfolio pop-up gallery ---------- */
+  // Cards with data-gallery="a.jpg, b.jpg" open their photos in a pop-up.
+  var lightbox = document.getElementById("lightbox");
+  if (lightbox && typeof lightbox.showModal === "function") {
+    var lbImg = lightbox.querySelector(".lightbox__img");
+    var lbTitle = lightbox.querySelector(".lightbox__title");
+    var lbCount = lightbox.querySelector(".lightbox__count");
+    var photos = [], current = 0, opener = null;
+
+    var showPhoto = function (i) {
+      current = (i + photos.length) % photos.length;
+      lbImg.src = photos[current];
+      lbImg.alt = lbTitle.textContent + ", photo " + (current + 1) + " of " + photos.length;
+      lbCount.textContent = (current + 1) + " / " + photos.length;
+      // Load the next photo early so paging feels instant.
+      new Image().src = photos[(current + 1) % photos.length];
+    };
+
+    $all(".wedding-card[data-gallery]").forEach(function (card) {
+      var btn = card.querySelector(".wedding-card__open");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        photos = card.getAttribute("data-gallery").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        if (!photos.length) return;
+        lbTitle.textContent = (card.querySelector(".wedding-card__name") || {}).textContent || "";
+        opener = btn;
+        showPhoto(0);
+        lightbox.showModal();
+      });
+    });
+
+    lightbox.querySelector(".lightbox__close").addEventListener("click", function () { lightbox.close(); });
+    lightbox.querySelector(".lightbox__nav--prev").addEventListener("click", function () { showPhoto(current - 1); });
+    lightbox.querySelector(".lightbox__nav--next").addEventListener("click", function () { showPhoto(current + 1); });
+    lightbox.addEventListener("click", function (e) {
+      // Clicking the dark area around the photo closes the gallery.
+      if (e.target === lightbox || e.target.classList.contains("lightbox__inner")) lightbox.close();
+    });
+    lightbox.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") showPhoto(current - 1);
+      if (e.key === "ArrowRight") showPhoto(current + 1);
+    });
+    var touchX = null;
+    lightbox.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener("touchend", function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) showPhoto(current + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+    lightbox.addEventListener("close", function () {
+      lbImg.removeAttribute("src");
+      if (opener) opener.focus();
+    });
+  }
+
   /* ---------- Contact page ---------- */
   var form = document.getElementById("inquiry-form");
   if (form) {

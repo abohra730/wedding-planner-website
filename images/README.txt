@@ -17,13 +17,14 @@ SERVICES (services.html)
   service-coordination.jpg  Wedding Day Coordination
 
 PORTFOLIO (portfolio.html)
-  portfolio-1.jpg   Anya's Graduation Party
   portfolio-2.jpg   Baby Shower
   portfolio-3.jpg   25th Wedding Anniversary Party   (also on Home)
   portfolio-4.jpg   Anusha & Sid's Engagement Party  (also on Home, large)
   portfolio-5.jpg   50th Birthday Party              (also on Home)
-  portfolio-6.jpg   Anusha's Graduation Party
-  (Event names and filter tags are edited in portfolio.html.)
+  anya-graduation/  Anya's Graduation Party: cover.jpg is the card photo,
+                    1.jpg-4.jpg open in the pop-up gallery when it's clicked
+  (Event names and filter tags are edited in portfolio.html. To give another
+  event a gallery, copy the data-gallery setup from Anya's card.)
 
 LOGO
   Put your logo here (e.g. logo.svg or logo.png) and set
