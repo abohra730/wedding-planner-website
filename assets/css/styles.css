@@ -192,6 +192,9 @@ em, .italic { font-style: italic; }
 .hero__media { display: grid; grid-template-columns: 0.6fr 1fr; gap: 20px; align-items: end; }
 .hero__media .photo--detail { aspect-ratio: 3 / 4; }
 .hero__media .photo--main { aspect-ratio: 3 / 5; }
+/* Three-photo hero: two on top sized to their own shapes, one wide below */
+.hero__media--trio { grid-template-columns: 84fr 101fr; gap: 14px; align-items: start; }
+.hero__media--trio .photo--wide { grid-column: 1 / -1; }
 
 /* ---------- Section headers ---------- */
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 64px); }
@@ -430,6 +433,7 @@ a.row:hover .row__arrow { transform: translateX(6px); }
   .brand__mark.has-logo img { height: 48px; }
   .hero__media { grid-template-columns: 1fr; }
   .hero__media .photo--detail { display: none; }
+  .hero__media--trio { grid-template-columns: 84fr 101fr; gap: 10px; }
   .btn { padding: 16px 24px; }
   .booking { padding: 28px; }
   .stats { gap: 28px 40px; }

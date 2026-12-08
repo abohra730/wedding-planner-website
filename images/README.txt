@@ -5,8 +5,9 @@ appears on the site automatically; until then a soft green/sand placeholder
 shows instead. Aim for ~2000px on the long edge, compressed (under ~400 KB).
 
 HOME (index.html)
-  hero.jpg              Main hero photo (tall, shown inside an arch)  portrait
-  hero-detail.jpg       Small detail shot next to the hero            portrait
+  hero-decor.jpg        Hero, top left (Decor and More)
+  hero-haldi.jpg        Hero, top right (Haldi Decor)
+  hero-couples.jpg      Hero, wide photo underneath
 
 ABOUT (about.html)
   founder.jpg           Founder portrait (shown inside an arch)       portrait  (added)
