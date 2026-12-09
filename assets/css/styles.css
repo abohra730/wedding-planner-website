@@ -510,3 +510,6 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .lightbox__nav--prev { left: calc(50% - 64px); }
   .lightbox__nav--next { right: calc(50% - 64px); }
 }
+
+/* "Not just for weddings" line under each service description */
+.service__copy .service__note { margin-top: -10px; font-style: italic; }
