@@ -5,6 +5,13 @@
   var doc = document.documentElement;
   doc.classList.remove("no-js");
 
+  // Show clean addresses (/services, not /services.html; / for the home page)
+  // when someone arrives through an old .html link.
+  if (/\.html$/.test(location.pathname) && location.protocol !== "file:" && history.replaceState) {
+    var cleanPath = location.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "");
+    history.replaceState(null, "", cleanPath + location.search + location.hash);
+  }
+
   function isSet(value) {
     return typeof value === "string" && value.trim() !== "" && !/^\[.*\]$/.test(value.trim());
   }
@@ -42,7 +49,7 @@
       el.setAttribute("rel", "noopener");
     } else {
       // No Calendly link yet: send visitors to the contact page instead.
-      el.setAttribute("href", "contact.html#inquiry");
+      el.setAttribute("href", "/contact#inquiry");
     }
   });
   ["instagram", "pinterest"].forEach(function (name) {
